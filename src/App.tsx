@@ -380,7 +380,7 @@ export default function App() {
             <a href="#soggiorno" className="text-white/65 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Il soggiorno</a>
             <a href="#contatti" className="text-white/65 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Contatti</a>
           </nav>
-          <p className="text-xs text-white/35">© 2025 Casa Oliva</p>
+          <p className="text-xs text-white/35">© 2026 In Vigna Veritas</p>
         </div>
       </footer>
     </div>
