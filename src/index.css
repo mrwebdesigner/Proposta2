@@ -33,14 +33,6 @@ a {
   text-transform: uppercase;
 }
 
-.section-title {
-  max-width: 42rem;
-  color: #173b2c;
-  font-family: "Libre Caslon Display", Georgia, serif;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1.08;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
