@@ -363,9 +363,6 @@ export default function App() {
               <a href="mailto:hello@casaoliva.it" className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]">
                 info@invignaveritas.it
               </a>
-              <a href="tel:+390763123456" className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]">
-                {""}
-              </a>
             </div>
           </div>
         </section>
