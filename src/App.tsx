@@ -169,7 +169,7 @@ export default function App() {
                   Abitare Orvieto, anche solo per qualche giorno.
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-8 text-[#173b2c]/70">
-                  Tre appartamenti indipendenti, una casa antica e tutto il tempo per scoprire la città con calma.
+                  Tre appartamenti indipendenti, un palazzo antico e tutto il tempo per scoprire la città.
                 </p>
                 <a
                   href="#appartamenti"
@@ -192,7 +192,7 @@ export default function App() {
             </div>
             <div className="lg:pt-12">
               <p className="font-serif text-2xl leading-relaxed sm:text-3xl">
-                Casa Oliva nasce dal desiderio di condividere il ritmo, i sapori e la bellezza quotidiana di Orvieto.
+                In Vigna Veritas nasce dal desiderio di condividere il ritmo, i sapori e la bellezza quotidiana di Orvieto.
               </p>
               <p className="mt-7 max-w-xl leading-8 text-[#173b2c]/65">
                 Abbiamo restaurato questa casa con rispetto, lasciando vivere i dettagli originali. Ogni appartamento offre privacy e autonomia, insieme all’accoglienza personale di un piccolo B&amp;B.
