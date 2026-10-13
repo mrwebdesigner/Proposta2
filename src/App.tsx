@@ -1,4 +1,7 @@
 import { useState } from "react";
+import appartamentoTorre from "@/imports/WhatsApp_Image_2026-10-10_at_20.28.12.jpeg";
+import appartamentoGiardino from "@/imports/WhatsApp_Image_2026-10-10_at_20.29.44.jpeg";
+import appartamentoLoggia from "@/imports/WhatsApp_Image_2026-10-10_at_20.30.17.jpeg";
 
 const appartamenti = [
   {
@@ -7,8 +10,7 @@ const appartamenti = [
     descrizione:
       "Un rifugio raccolto sopra i tetti di Orvieto, con dettagli in pietra, angolo cottura e una luce morbida durante tutto il giorno.",
     dettagli: ["2 ospiti", "Letto matrimoniale", "Angolo cottura"],
-    immagine:
-      "https://images.unsplash.com/photo-1744731057889-caff60d637f5?auto=format&fit=crop&w=1200&q=85",
+    immagine: appartamentoTorre,
     alt: "Camera luminosa dell’appartamento La Torre con tessuti chiari e arredi in legno",
   },
   {
@@ -17,8 +19,7 @@ const appartamenti = [
     descrizione:
       "Al piano terra, con una camera spaziosa, un comodo salotto privato e un piacevole affaccio sul verde.",
     dettagli: ["2 ospiti", "Letto king size", "Vista giardino"],
-    immagine:
-      "https://images.unsplash.com/photo-1595161695996-f746349f4945?auto=format&fit=crop&w=1200&q=85",
+    immagine: appartamentoGiardino,
     alt: "Camera accogliente dell’appartamento Il Giardino con biancheria bianca",
   },
   {
@@ -27,8 +28,7 @@ const appartamenti = [
     descrizione:
       "Il nostro appartamento più grande, pensato per soggiorni più lunghi e per chi desidera condividere il viaggio in famiglia.",
     dettagli: ["Fino a 4 ospiti", "Zona giorno", "Cucina completa"],
-    immagine:
-      "https://images.unsplash.com/photo-1715270760735-f8e6f7184121?auto=format&fit=crop&w=1200&q=85",
+    immagine: appartamentoLoggia,
     alt: "Camera ariosa dell’appartamento La Loggia accanto a una finestra luminosa",
   },
 ];
@@ -85,9 +85,8 @@ export default function App() {
             aria-label="Casa Oliva, torna all’inizio"
             className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-full border border-[#173b2c] font-serif text-xl italic" aria-hidden="true">O</span>
             <span>
-              <span className="block font-serif text-2xl leading-none">Casa Oliva</span>
+              <span className="block font-serif text-2xl leading-none">In Vigna Veritas</span>
               <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.28em]">Bed &amp; Breakfast</span>
             </span>
           </a>
@@ -165,7 +164,7 @@ export default function App() {
             <div className="absolute inset-0 bg-[#173b2c]/35" />
             <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-end px-5 pb-10 sm:min-h-[760px] sm:px-8 sm:pb-14 lg:px-10">
               <div className="w-full max-w-3xl bg-white p-7 sm:p-12 lg:p-14">
-                <p className="eyebrow">Benvenuti a Casa Oliva</p>
+                <p className="eyebrow">Benvenuti a in vigna veritas</p>
                 <h1 id="titolo-principale" className="mt-5 font-serif text-5xl leading-[1.02] tracking-tight sm:text-7xl">
                   Abitare Orvieto, anche solo per qualche giorno.
                 </h1>
@@ -196,7 +195,7 @@ export default function App() {
                 Casa Oliva nasce dal desiderio di condividere il ritmo, i sapori e la bellezza quotidiana di Orvieto.
               </p>
               <p className="mt-7 max-w-xl leading-8 text-[#173b2c]/65">
-                Abbiamo restaurato questa casa con rispetto, lasciando vivere la pietra e i dettagli originali. Ogni appartamento offre privacy e autonomia, insieme all’accoglienza personale di un piccolo B&amp;B.
+                Abbiamo restaurato questa casa con rispetto, lasciando vivere i dettagli originali. Ogni appartamento offre privacy e autonomia, insieme all’accoglienza personale di un piccolo B&amp;B.
               </p>
               <dl className="mt-10 grid grid-cols-3 border-y border-[#173b2c]/20 py-7 text-center">
                 <div>
@@ -362,11 +361,10 @@ export default function App() {
             </a>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm font-semibold sm:flex-row sm:gap-8">
               <a href="mailto:hello@casaoliva.it" className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]">
-                hello@casaoliva.it
+                info@invignaveritas.it
               </a>
-              <span className="hidden h-1 w-1 bg-[#173b2c] sm:block" aria-hidden="true" />
               <a href="tel:+390763123456" className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]">
-                +39 0763 123 456
+                {""}
               </a>
             </div>
           </div>
@@ -376,7 +374,7 @@ export default function App() {
       <footer className="bg-[#173b2c] px-5 py-12 text-white sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:items-end lg:gap-16">
           <div>
-            <p className="font-serif text-3xl">Casa Oliva</p>
+            <p className="font-serif text-3xl">In Vigna Veritas</p>
             <p className="mt-2 text-sm text-white/50">Tre appartamenti nel cuore di Orvieto.</p>
           </div>
           <nav aria-label="Navigazione a piè di pagina" className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
