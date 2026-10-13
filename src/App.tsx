@@ -1,64 +1,41 @@
 import { useState } from "react";
 
-const apartments = [
+const appartamenti = [
   {
-    number: "01",
-    name: "La Torre",
-    type: "Rooftop apartment",
-    description:
-      "An intimate hideaway above Orvieto’s lanes, with original stone details and soft light throughout the day.",
-    details: ["2 guests", "Double bed", "Kitchenette"],
-    image:
-      "https://images.unsplash.com/photo-1744731057889-caff60d637f5?auto=format&fit=crop&w=1400&q=85",
-    alt: "Bright apartment bedroom with neutral linens and warm wood furnishings",
+    nome: "La Torre",
+    sottotitolo: "Intimo e luminoso",
+    descrizione:
+      "Un rifugio raccolto sopra i tetti di Orvieto, con dettagli in pietra, angolo cottura e una luce morbida durante tutto il giorno.",
+    dettagli: ["2 ospiti", "Letto matrimoniale", "Angolo cottura"],
+    immagine:
+      "https://images.unsplash.com/photo-1744731057889-caff60d637f5?auto=format&fit=crop&w=1200&q=85",
+    alt: "Camera luminosa dell’appartamento La Torre con tessuti chiari e arredi in legno",
   },
   {
-    number: "02",
-    name: "Il Giardino",
-    type: "Garden apartment",
-    description:
-      "A calm ground-floor space with a generous bedroom, private sitting area, and a leafy outlook.",
-    details: ["2 guests", "King bed", "Garden outlook"],
-    image:
-      "https://images.unsplash.com/photo-1595161695996-f746349f4945?auto=format&fit=crop&w=1400&q=85",
-    alt: "Quiet bedroom with crisp white linen and natural wood details",
+    nome: "Il Giardino",
+    sottotitolo: "Quieto e accogliente",
+    descrizione:
+      "Al piano terra, con una camera spaziosa, un comodo salotto privato e un piacevole affaccio sul verde.",
+    dettagli: ["2 ospiti", "Letto king size", "Vista giardino"],
+    immagine:
+      "https://images.unsplash.com/photo-1595161695996-f746349f4945?auto=format&fit=crop&w=1200&q=85",
+    alt: "Camera accogliente dell’appartamento Il Giardino con biancheria bianca",
   },
   {
-    number: "03",
-    name: "La Loggia",
-    type: "Family apartment",
-    description:
-      "Our largest apartment, designed for longer stays with room to gather, cook, and settle into local life.",
-    details: ["Up to 4 guests", "Living room", "Full kitchen"],
-    image:
-      "https://images.unsplash.com/photo-1715270760735-f8e6f7184121?auto=format&fit=crop&w=1400&q=85",
-    alt: "Airy apartment bedroom with a neatly made bed beside a sunlit window",
+    nome: "La Loggia",
+    sottotitolo: "Spazioso e indipendente",
+    descrizione:
+      "Il nostro appartamento più grande, pensato per soggiorni più lunghi e per chi desidera condividere il viaggio in famiglia.",
+    dettagli: ["Fino a 4 ospiti", "Zona giorno", "Cucina completa"],
+    immagine:
+      "https://images.unsplash.com/photo-1715270760735-f8e6f7184121?auto=format&fit=crop&w=1200&q=85",
+    alt: "Camera ariosa dell’appartamento La Loggia accanto a una finestra luminosa",
   },
 ];
 
-const stayDetails = [
-  {
-    title: "A local breakfast",
-    text: "A simple Italian breakfast with seasonal produce, fresh pastries, and good coffee.",
-  },
-  {
-    title: "Everything you need",
-    text: "Fast Wi-Fi, air conditioning, quality linens, and a well-equipped private kitchen.",
-  },
-  {
-    title: "A personal welcome",
-    text: "Local recommendations and thoughtful guidance from people who know Orvieto well.",
-  },
-];
-
-function Arrow({ down = false }: { down?: boolean }) {
+function Freccia() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className={`h-5 w-5 ${down ? "rotate-90" : ""}`}
-      fill="none"
-    >
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none">
       <path
         d="M5 12h14m-5-5 5 5-5 5"
         stroke="currentColor"
@@ -70,194 +47,211 @@ function Arrow({ down = false }: { down?: boolean }) {
   );
 }
 
+function Segno({ tipo }: { tipo: "colazione" | "wifi" | "clima" | "consigli" }) {
+  const percorsi = {
+    colazione: <path d="M5 9h11v4a6 6 0 0 1-6 6H9a4 4 0 0 1-4-4V9Zm11 2h1a2 2 0 0 1 0 4h-2M8 5v1m4-1v1" />,
+    wifi: <path d="M4 10a12 12 0 0 1 16 0M7 14a7.5 7.5 0 0 1 10 0m-7 3a3 3 0 0 1 4 0m-2 3h.01" />,
+    clima: <path d="M12 3v18M5.5 6.5l13 11m0-11-13 11M3 12h18" />,
+    consigli: <path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />,
+  };
+
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      {percorsi[tipo]}
+    </svg>
+  );
+}
+
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuAperto, setMenuAperto] = useState(false);
 
   return (
     <div className="min-h-screen bg-white text-[#173b2c]">
       <a
-        href="#main"
-        className="fixed left-4 top-4 z-[70] -translate-y-24 bg-white px-5 py-3 text-sm font-bold text-[#173b2c] shadow-lg transition-transform focus:translate-y-0"
+        href="#contenuto"
+        className="fixed left-4 top-4 z-[70] -translate-y-24 bg-white px-5 py-3 text-sm font-bold shadow-xl transition-transform focus:translate-y-0"
       >
-        Skip to content
+        Vai al contenuto principale
       </a>
 
-      <header className="absolute inset-x-0 top-0 z-50">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-6 sm:px-8 lg:px-12">
+      <div className="bg-[#173b2c] px-5 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+        Nel centro storico di Orvieto · Umbria, Italia
+      </div>
+
+      <header className="relative z-50 border-b border-[#173b2c]/15 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
           <a
-            href="#home"
-            className="font-serif text-2xl tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            aria-label="Casa Oliva home"
+            href="#inizio"
+            aria-label="Casa Oliva, torna all’inizio"
+            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
           >
-            Casa Oliva
+            <span className="grid h-10 w-10 place-items-center rounded-full border border-[#173b2c] font-serif text-xl italic" aria-hidden="true">O</span>
+            <span>
+              <span className="block font-serif text-2xl leading-none">Casa Oliva</span>
+              <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.28em]">Bed &amp; Breakfast</span>
+            </span>
           </a>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Navigazione principale" className="hidden items-center gap-8 lg:flex">
             {[
-              ["Apartments", "#apartments"],
-              ["The experience", "#experience"],
-              ["Location", "#location"],
-            ].map(([label, href]) => (
+              ["La casa", "#casa"],
+              ["Appartamenti", "#appartamenti"],
+              ["Il soggiorno", "#soggiorno"],
+              ["Dove siamo", "#dove-siamo"],
+            ].map(([testo, collegamento]) => (
               <a
-                key={href}
-                href={href}
-                className="text-sm font-semibold text-white/80 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                key={collegamento}
+                href={collegamento}
+                className="text-sm font-semibold underline-offset-8 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
               >
-                {label}
+                {testo}
               </a>
             ))}
             <a
-              href="#contact"
-              className="ml-3 inline-flex items-center gap-3 border border-white bg-white px-6 py-3 text-sm font-bold text-[#173b2c] transition hover:bg-transparent hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#173b2c]"
+              href="#contatti"
+              className="inline-flex items-center gap-3 bg-[#173b2c] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#173b2c]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-3"
             >
-              Enquire <Arrow />
+              Verifica disponibilità <Freccia />
             </a>
           </nav>
 
           <button
             type="button"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="grid h-11 w-11 place-items-center border border-white/60 text-white lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            aria-label={menuAperto ? "Chiudi il menu" : "Apri il menu"}
+            aria-expanded={menuAperto}
+            aria-controls="menu-mobile"
+            onClick={() => setMenuAperto((aperto) => !aperto)}
+            className="grid h-11 w-11 place-items-center border border-[#173b2c] lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-2"
           >
-            <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
-            <span className="grid gap-1.5" aria-hidden="true">
-              <span className={`h-px w-5 bg-current transition ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
-              <span className={`h-px w-5 bg-current transition ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+            <span className="relative block h-4 w-5" aria-hidden="true">
+              <span className={`absolute left-0 top-1 h-px w-5 bg-current transition ${menuAperto ? "translate-y-1.5 rotate-45" : ""}`} />
+              <span className={`absolute bottom-1 left-0 h-px w-5 bg-current transition ${menuAperto ? "-translate-y-1.5 -rotate-45" : ""}`} />
             </span>
           </button>
         </div>
 
         <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          className={`${menuOpen ? "flex" : "hidden"} mx-5 flex-col border border-[#173b2c]/10 bg-white p-5 shadow-2xl lg:hidden`}
+          id="menu-mobile"
+          aria-label="Navigazione mobile"
+          className={`${menuAperto ? "grid" : "hidden"} absolute inset-x-0 top-full border-y border-[#173b2c]/15 bg-white px-5 py-4 shadow-xl lg:hidden`}
         >
           {[
-            ["Apartments", "#apartments"],
-            ["The experience", "#experience"],
-            ["Location", "#location"],
-            ["Check availability", "#contact"],
-          ].map(([label, href]) => (
+            ["La casa", "#casa"],
+            ["Appartamenti", "#appartamenti"],
+            ["Il soggiorno", "#soggiorno"],
+            ["Dove siamo", "#dove-siamo"],
+            ["Verifica disponibilità", "#contatti"],
+          ].map(([testo, collegamento]) => (
             <a
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
+              key={collegamento}
+              href={collegamento}
+              onClick={() => setMenuAperto(false)}
               className="border-b border-[#173b2c]/10 px-2 py-4 font-semibold last:border-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
             >
-              {label}
+              {testo}
             </a>
           ))}
         </nav>
       </header>
 
-      <main id="main">
-        <section id="home" aria-labelledby="hero-title" className="grid min-h-[800px] bg-[#173b2c] lg:grid-cols-[1.03fr_0.97fr]">
-          <div className="relative order-2 flex items-end px-5 pb-16 pt-20 text-white sm:px-8 sm:pb-20 lg:order-1 lg:px-12 lg:pb-24 lg:pt-40 xl:px-20">
-            <div className="mx-auto w-full max-w-2xl">
-              <p className="mb-7 text-xs font-bold uppercase tracking-[0.28em] text-white/60">
-                Bed &amp; breakfast · Orvieto
-              </p>
-              <h1 id="hero-title" className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl xl:text-[6.5rem]">
-                Your own place in <span className="italic">Orvieto.</span>
-              </h1>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-white/70 sm:text-xl">
-                Three private apartments in a restored home, made for quiet mornings and days spent discovering the city.
-              </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <a
-                  href="#apartments"
-                  className="inline-flex items-center justify-center gap-4 bg-white px-7 py-4 text-sm font-bold text-[#173b2c] transition hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#173b2c]"
-                >
-                  View apartments <Arrow down />
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center border border-white/40 px-7 py-4 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-[#173b2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  Check availability
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative order-1 min-h-[500px] lg:order-2 lg:min-h-full">
+      <main id="contenuto">
+        <section id="inizio" aria-labelledby="titolo-principale" className="relative">
+          <div className="relative min-h-[680px] sm:min-h-[760px]">
             <img
-              src="https://images.unsplash.com/photo-1669045936382-72cff23127c5?auto=format&fit=crop&w=1800&q=88"
-              alt="Sunlit cobblestone street between historic buildings in central Orvieto"
+              src="https://images.unsplash.com/photo-1711203290757-fc071f4e797e?auto=format&fit=crop&w=2000&q=88"
+              alt="Veduta panoramica del centro storico di Orvieto e del Duomo"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-[#173b2c]/10" />
-            <p className="absolute bottom-6 right-6 bg-white px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#173b2c]">
-              Historic centre
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="welcome-title" className="border-b border-[#173b2c]/15 py-24 sm:py-32">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.6fr_1.4fr] lg:px-12">
-            <p className="eyebrow pt-2">A slower way to stay</p>
-            <div>
-              <h2 id="welcome-title" className="max-w-4xl font-serif text-4xl leading-tight tracking-tight sm:text-6xl">
-                Historic character, independent living, and a genuinely local welcome.
-              </h2>
-              <div className="mt-10 grid gap-7 text-base leading-8 text-[#173b2c]/70 sm:grid-cols-2">
-                <p>
-                  Casa Oliva is a small B&amp;B within Orvieto’s old walls. Each apartment offers the privacy and ease of your own home.
+            <div className="absolute inset-0 bg-[#173b2c]/35" />
+            <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-end px-5 pb-10 sm:min-h-[760px] sm:px-8 sm:pb-14 lg:px-10">
+              <div className="w-full max-w-3xl bg-white p-7 sm:p-12 lg:p-14">
+                <p className="eyebrow">Benvenuti a Casa Oliva</p>
+                <h1 id="titolo-principale" className="mt-5 font-serif text-5xl leading-[1.02] tracking-tight sm:text-7xl">
+                  Abitare Orvieto, anche solo per qualche giorno.
+                </h1>
+                <p className="mt-6 max-w-2xl text-lg leading-8 text-[#173b2c]/70">
+                  Tre appartamenti indipendenti, una casa antica e tutto il tempo per scoprire la città con calma.
                 </p>
-                <p>
-                  Step outside to find the Duomo, cafés, artisan workshops, and centuries of history just a few minutes away.
-                </p>
+                <a
+                  href="#appartamenti"
+                  className="mt-8 inline-flex items-center gap-4 border-b border-[#173b2c] pb-2 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
+                >
+                  Scopri gli appartamenti <Freccia />
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="apartments" aria-labelledby="apartments-title" className="py-24 sm:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <div>
-                <p className="eyebrow">Stay your way</p>
-                <h2 id="apartments-title" className="mt-4 font-serif text-5xl tracking-tight sm:text-7xl">
-                  Three apartments
-                </h2>
-              </div>
-              <p className="max-w-sm leading-7 text-[#173b2c]/65">
-                Distinct in character, equal in comfort. Choose the space that feels right for you.
+        <section id="casa" aria-labelledby="titolo-casa" className="py-24 sm:py-32">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-24 lg:px-10">
+            <div>
+              <p className="eyebrow">La nostra casa</p>
+              <h2 id="titolo-casa" className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
+                Ospitalità semplice, nel cuore della città.
+              </h2>
+            </div>
+            <div className="lg:pt-12">
+              <p className="font-serif text-2xl leading-relaxed sm:text-3xl">
+                Casa Oliva nasce dal desiderio di condividere il ritmo, i sapori e la bellezza quotidiana di Orvieto.
+              </p>
+              <p className="mt-7 max-w-xl leading-8 text-[#173b2c]/65">
+                Abbiamo restaurato questa casa con rispetto, lasciando vivere la pietra e i dettagli originali. Ogni appartamento offre privacy e autonomia, insieme all’accoglienza personale di un piccolo B&amp;B.
+              </p>
+              <dl className="mt-10 grid grid-cols-3 border-y border-[#173b2c]/20 py-7 text-center">
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#173b2c]/55">Appartamenti</dt>
+                  <dd className="mt-2 font-serif text-4xl">3</dd>
+                </div>
+                <div className="border-x border-[#173b2c]/20">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#173b2c]/55">Dal Duomo</dt>
+                  <dd className="mt-2 font-serif text-4xl">4 min</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#173b2c]/55">Accoglienza</dt>
+                  <dd className="mt-2 font-serif text-4xl">100%</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="appartamenti" aria-labelledby="titolo-appartamenti" className="border-y border-[#173b2c]/15 py-24 sm:py-32">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+            <div className="mx-auto max-w-7xl text-center">
+              <p className="eyebrow">Scegli il tuo spazio</p>
+              <h2 id="titolo-appartamenti" className="mt-5 font-serif text-5xl tracking-tight sm:text-7xl">
+                I nostri appartamenti
+              </h2>
+              <p className="mx-auto mt-6 max-w-xl leading-7 text-[#173b2c]/65">
+                Tre ambienti diversi per dimensione e carattere, tutti pensati per farvi sentire subito a casa.
               </p>
             </div>
 
-            <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
-              {apartments.map((apartment, index) => (
-                <article
-                  key={apartment.name}
-                  className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
-                >
-                  <div className={`relative aspect-[4/3] overflow-hidden ${index % 2 ? "lg:order-2" : ""}`}>
+            <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {appartamenti.map((appartamento, indice) => (
+                <article key={appartamento.nome} className="group border border-[#173b2c]/20 bg-white">
+                  <div className="relative aspect-[4/3] overflow-hidden">
                     <img
-                      src={apartment.image}
-                      alt={apartment.alt}
-                      className="h-full w-full object-cover transition duration-700 hover:scale-[1.025]"
+                      src={appartamento.immagine}
+                      alt={appartamento.alt}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute left-0 top-0 bg-[#173b2c] px-5 py-4 text-sm font-bold text-white">
-                      {apartment.number}
+                    <span className="absolute left-0 top-0 bg-[#173b2c] px-4 py-3 text-xs font-bold text-white">
+                      0{indice + 1}
                     </span>
                   </div>
-                  <div className={index % 2 ? "lg:order-1 lg:pl-12" : "lg:pr-12"}>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#173b2c]/55">
-                      {apartment.type}
+                  <div className="p-7 sm:p-8">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#173b2c]/50">
+                      {appartamento.sottotitolo}
                     </p>
-                    <h3 className="mt-3 font-serif text-5xl tracking-tight sm:text-6xl">{apartment.name}</h3>
-                    <p className="mt-6 max-w-lg text-lg leading-8 text-[#173b2c]/70">
-                      {apartment.description}
-                    </p>
-                    <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-y border-[#173b2c]/15 py-5" aria-label={`${apartment.name} details`}>
-                      {apartment.details.map((detail) => (
-                        <li key={detail} className="flex items-center gap-2 text-sm font-semibold">
+                    <h3 className="mt-3 font-serif text-4xl">{appartamento.nome}</h3>
+                    <p className="mt-5 leading-7 text-[#173b2c]/65">{appartamento.descrizione}</p>
+                    <ul aria-label={`Caratteristiche di ${appartamento.nome}`} className="mt-7 space-y-3 border-t border-[#173b2c]/15 pt-6">
+                      {appartamento.dettagli.map((dettaglio) => (
+                        <li key={dettaglio} className="flex items-center gap-3 text-sm font-semibold">
                           <span className="h-1.5 w-1.5 bg-[#173b2c]" aria-hidden="true" />
-                          {detail}
+                          {dettaglio}
                         </li>
                       ))}
                     </ul>
@@ -268,92 +262,105 @@ export default function App() {
           </div>
         </section>
 
-        <section id="experience" aria-labelledby="experience-title" className="bg-[#173b2c] py-24 text-white sm:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <section id="soggiorno" aria-labelledby="titolo-soggiorno" className="bg-[#173b2c] py-24 text-white sm:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.28em] text-white/55">Good to know</p>
-                <h2 id="experience-title" className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
-                  Simple comforts, thoughtfully included.
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/55">Il soggiorno</p>
+                <h2 id="titolo-soggiorno" className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
+                  Tutto ciò che serve, senza eccessi.
                 </h2>
+                <p className="mt-7 leading-8 text-white/65">
+                  Piccole attenzioni e servizi essenziali per vivere Orvieto in piena libertà.
+                </p>
+              </div>
+
+              <div className="grid gap-px bg-white/20 sm:grid-cols-2">
+                {[
+                  ["colazione" as const, "Colazione inclusa", "Prodotti locali, dolci freschi e caffè italiano ogni mattina."],
+                  ["wifi" as const, "Wi-Fi gratuito", "Connessione veloce e affidabile in tutti gli appartamenti."],
+                  ["clima" as const, "Climatizzazione", "Temperatura regolabile in autonomia in ogni ambiente."],
+                  ["consigli" as const, "Consigli locali", "Indirizzi scelti per mangiare, visitare e vivere la città."],
+                ].map(([tipo, titolo, testo]) => (
+                  <article key={titolo} className="bg-[#173b2c] p-7 sm:p-9">
+                    <Segno tipo={tipo} />
+                    <h3 className="mt-10 font-serif text-2xl">{titolo}</h3>
+                    <p className="mt-3 text-sm leading-6 text-white/60">{testo}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-14 grid gap-8 border-t border-white/20 pt-9 sm:grid-cols-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-white/45">Check-in</p>
+                <p className="mt-2 font-serif text-3xl">15:00–20:00</p>
               </div>
               <div>
-                <dl className="grid grid-cols-2 border-y border-white/20 py-7">
-                  <div className="border-r border-white/20 pr-6">
-                    <dt className="text-xs font-bold uppercase tracking-[0.18em] text-white/50">Check-in</dt>
-                    <dd className="mt-3 font-serif text-3xl">3–8 pm</dd>
-                  </div>
-                  <div className="pl-6">
-                    <dt className="text-xs font-bold uppercase tracking-[0.18em] text-white/50">Check-out</dt>
-                    <dd className="mt-3 font-serif text-3xl">By 11 am</dd>
-                  </div>
-                </dl>
-                <ul className="mt-4 divide-y divide-white/20">
-                  {stayDetails.map((detail, index) => (
-                    <li key={detail.title} className="grid gap-3 py-7 sm:grid-cols-[2rem_0.7fr_1.3fr] sm:gap-6">
-                      <span className="text-xs font-bold text-white/45" aria-hidden="true">
-                        0{index + 1}
-                      </span>
-                      <h3 className="font-serif text-2xl">{detail.title}</h3>
-                      <p className="leading-7 text-white/65">{detail.text}</p>
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-xs font-bold uppercase tracking-wider text-white/45">Check-out</p>
+                <p className="mt-2 font-serif text-3xl">Entro le 11:00</p>
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-white/45">Arrivi speciali</p>
+                <p className="mt-2 leading-7 text-white/70">Contattateci e troveremo insieme la soluzione migliore.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="location" aria-labelledby="location-title" className="grid lg:grid-cols-2">
-          <div className="min-h-[460px] bg-[#173b2c]/5 p-3 sm:min-h-[600px] sm:p-6">
-            <iframe
-              title="Map showing Casa Oliva in central Orvieto"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=12.104%2C42.712%2C12.120%2C42.724&amp;layer=mapnik&amp;marker=42.7184%2C12.1107"
-              className="h-full min-h-[436px] w-full border-0 grayscale sm:min-h-[552px]"
-              loading="lazy"
-            />
-          </div>
-          <div className="flex items-center px-5 py-20 sm:px-12 sm:py-24 lg:px-20">
-            <div className="max-w-xl">
-              <p className="eyebrow">In the heart of town</p>
-              <h2 id="location-title" className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
-                Orvieto begins at the front door.
-              </h2>
-              <p className="mt-7 text-lg leading-8 text-[#173b2c]/70">
-                Find us along a peaceful lane in the historic centre, an easy walk from the Duomo and around eight minutes from the funicular.
-              </p>
-              <address className="mt-8 border-l-2 border-[#173b2c] pl-5 not-italic">
-                <p className="font-bold">Via del Duomo 18</p>
-                <p className="mt-1 text-sm text-[#173b2c]/60">05018 Orvieto TR, Italy</p>
-              </address>
-              <a
-                href="https://www.openstreetmap.org/search?query=Orvieto%2C%20Italy"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-9 inline-flex items-center gap-3 border-b border-[#173b2c] pb-2 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
-              >
-                Open directions <Arrow />
-              </a>
+        <section id="dove-siamo" aria-labelledby="titolo-luogo" className="py-24 sm:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div className="grid overflow-hidden border border-[#173b2c]/20 lg:grid-cols-2">
+              <div className="relative min-h-[520px]">
+                <img
+                  src="https://images.unsplash.com/photo-1690824183076-4cedd2986e20?auto=format&fit=crop&w=1400&q=88"
+                  alt="Orvieto arroccata sulla rupe e circondata dal paesaggio umbro"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex items-center p-8 sm:p-12 lg:p-16">
+                <div>
+                  <p className="eyebrow">Dove siamo</p>
+                  <h2 id="titolo-luogo" className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl">
+                    Orvieto è appena fuori dalla porta.
+                  </h2>
+                  <p className="mt-7 text-lg leading-8 text-[#173b2c]/65">
+                    Casa Oliva si trova in una via tranquilla del centro storico. Il Duomo, i ristoranti e le botteghe artigiane sono tutti raggiungibili a piedi.
+                  </p>
+                  <address className="mt-8 border-l-2 border-[#173b2c] pl-5 not-italic">
+                    <p className="font-bold">Via del Duomo 18</p>
+                    <p className="mt-1 text-sm text-[#173b2c]/55">05018 Orvieto TR, Italia</p>
+                  </address>
+                  <a
+                    href="https://www.openstreetmap.org/search?query=Orvieto%2C%20Italy"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-9 inline-flex items-center gap-4 bg-[#173b2c] px-6 py-4 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-3"
+                  >
+                    Apri la mappa <Freccia />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="contact" aria-labelledby="contact-title" className="border-t border-[#173b2c]/15 px-5 py-24 sm:px-8 sm:py-32">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="eyebrow">Plan your stay</p>
-            <h2 id="contact-title" className="mt-5 font-serif text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-              Come and make yourself at home.
+        <section id="contatti" aria-labelledby="titolo-contatti" className="border-t border-[#173b2c]/15 py-24 sm:py-32">
+          <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
+            <p className="eyebrow">Vi aspettiamo</p>
+            <h2 id="titolo-contatti" className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-7xl">
+              Pronti a scoprire Orvieto?
             </h2>
-            <p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-[#173b2c]/65">
-              Send us your dates and preferred apartment. We will reply personally with availability and our best rate.
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-[#173b2c]/65">
+              Scriveteci indicando le date e l’appartamento che preferite. Vi risponderemo personalmente con disponibilità e tariffa migliore.
             </p>
             <a
-              href="mailto:hello@casaoliva.it?subject=Apartment%20availability"
+              href="mailto:hello@casaoliva.it?subject=Richiesta%20disponibilità"
               className="mt-10 inline-flex items-center gap-4 bg-[#173b2c] px-8 py-5 text-sm font-bold text-white transition hover:bg-[#173b2c]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-4"
             >
-              Check availability <Arrow />
+              Verifica disponibilità <Freccia />
             </a>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 text-sm font-semibold sm:flex-row sm:gap-8">
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm font-semibold sm:flex-row sm:gap-8">
               <a href="mailto:hello@casaoliva.it" className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]">
                 hello@casaoliva.it
               </a>
@@ -366,19 +373,19 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="bg-[#173b2c] px-5 py-10 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="bg-[#173b2c] px-5 py-12 text-white sm:px-8 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:items-end lg:gap-16">
           <div>
-            <p className="font-serif text-2xl">Casa Oliva</p>
-            <p className="mt-1 text-xs text-white/50">Three apartments in historic Orvieto</p>
+            <p className="font-serif text-3xl">Casa Oliva</p>
+            <p className="mt-2 text-sm text-white/50">Tre appartamenti nel cuore di Orvieto.</p>
           </div>
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-6 text-sm font-semibold">
-            <a href="#apartments" className="text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Apartments</a>
-            <a href="#experience" className="text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Your stay</a>
-            <a href="#location" className="text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Location</a>
-            <a href="#contact" className="text-white/70 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Contact</a>
+          <nav aria-label="Navigazione a piè di pagina" className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
+            <a href="#casa" className="text-white/65 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">La casa</a>
+            <a href="#appartamenti" className="text-white/65 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Appartamenti</a>
+            <a href="#soggiorno" className="text-white/65 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Il soggiorno</a>
+            <a href="#contatti" className="text-white/65 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Contatti</a>
           </nav>
-          <p className="text-xs text-white/40">© 2025 Casa Oliva</p>
+          <p className="text-xs text-white/35">© 2025 Casa Oliva</p>
         </div>
       </footer>
     </div>
