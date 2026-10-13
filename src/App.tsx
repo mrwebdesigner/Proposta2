@@ -324,10 +324,10 @@ export default function App() {
                     Orvieto è appena fuori dalla porta.
                   </h2>
                   <p className="mt-7 text-lg leading-8 text-[#173b2c]/65">
-                    Casa Oliva si trova in una via tranquilla del centro storico. Il Duomo, i ristoranti e le botteghe artigiane sono tutti raggiungibili a piedi.
+                    In Vigna Veritas si trova in una via tranquilla del centro storico. Il Duomo, i ristoranti e le botteghe artigiane sono tutti raggiungibili a piedi.
                   </p>
                   <address className="mt-8 border-l-2 border-[#173b2c] pl-5 not-italic">
-                    <p className="font-bold">Via del Duomo 18</p>
+                    <p className="font-bold">Vicolo Lattanzi 10</p>
                     <p className="mt-1 text-sm text-[#173b2c]/55">05018 Orvieto TR, Italia</p>
                   </address>
                   <a
