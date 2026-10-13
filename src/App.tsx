@@ -1,30 +1,39 @@
 import { useState } from "react";
 
-const rooms = [
+const apartments = [
   {
-    name: "Camera della Torre",
+    name: "La Torre",
     description:
-      "A peaceful double room with original stone details, soft natural light, and views across Orvieto’s rooftops.",
-    details: ["2 guests", "Queen bed", "Private bathroom"],
+      "A peaceful apartment with original stone details, soft natural light, and views across Orvieto’s rooftops.",
+    details: ["2 guests", "Double bed", "Kitchenette"],
     image:
       "https://images.unsplash.com/photo-1744731057889-caff60d637f5?auto=format&fit=crop&w=1200&q=85",
     alt: "Bright, calm double bedroom with neutral linens and warm wood furniture",
   },
   {
-    name: "Camera del Giardino",
+    name: "Il Giardino",
     description:
-      "A spacious retreat for two, furnished in a simple Umbrian style with a quiet sitting corner for slow mornings.",
+      "A spacious ground-floor apartment furnished in a simple Umbrian style, with a quiet sitting area for slow mornings.",
     details: ["2 guests", "King bed", "Garden outlook"],
     image:
       "https://images.unsplash.com/photo-1595161695996-f746349f4945?auto=format&fit=crop&w=1200&q=85",
     alt: "Welcoming bedroom with crisp white linen and warm terracotta accents",
+  },
+  {
+    name: "La Loggia",
+    description:
+      "Our largest apartment pairs a comfortable living space with warm, understated interiors—ideal for longer stays.",
+    details: ["Up to 4 guests", "Living area", "Full kitchen"],
+    image:
+      "https://images.unsplash.com/photo-1715270760735-f8e6f7184121?auto=format&fit=crop&w=1200&q=85",
+    alt: "Airy apartment bedroom with a neatly made bed beside a sunlit window",
   },
 ];
 
 const amenities = [
   ["Breakfast included", "A seasonal Italian breakfast, served every morning."],
   ["Free Wi-Fi", "Fast, reliable connection throughout the house."],
-  ["Air conditioning", "Individually controlled comfort in every room."],
+  ["Air conditioning", "Individually controlled comfort in every apartment."],
   ["Local guidance", "Personal recommendations for dining and exploring."],
 ];
 
@@ -69,7 +78,7 @@ function App() {
           <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
             {[
               ["The house", "#about"],
-              ["Rooms", "#rooms"],
+              ["Apartments", "#rooms"],
               ["Your stay", "#stay"],
               ["Orvieto", "#location"],
             ].map(([label, href]) => (
@@ -112,7 +121,7 @@ function App() {
         >
           {[
             ["The house", "#about"],
-            ["Rooms", "#rooms"],
+            ["Apartments", "#rooms"],
             ["Your stay", "#stay"],
             ["Orvieto", "#location"],
           ].map(([label, href]) => (
@@ -166,7 +175,7 @@ function App() {
                   href="#rooms"
                   className="inline-flex items-center justify-center rounded-full border border-white/60 px-7 py-4 text-sm font-bold text-white transition hover:bg-white hover:text-[#173b2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#173b2c]"
                 >
-                  Explore our rooms
+                  Explore our apartments
                 </a>
               </div>
             </div>
@@ -184,7 +193,7 @@ function App() {
                 Casa Oliva is a small, independent B&amp;B set within Orvieto’s historic walls—a place made for restful stays and unhurried discoveries.
               </p>
               <p className="mt-6 max-w-2xl leading-7 text-[#173b2c]">
-                We have restored our old stone house with care, preserving its character while adding the simple comforts of modern travel. From fresh local breakfast to hand-picked recommendations, we are here to help you feel at home.
+                We have restored our old stone house with care, creating three private apartments that preserve its character while adding the simple comforts of modern travel. From fresh local breakfast to hand-picked recommendations, we are here to help you feel at home.
               </p>
             </div>
           </div>
@@ -195,31 +204,31 @@ function App() {
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
                 <p className="eyebrow">Rest well</p>
-                <h2 id="rooms-heading" className="section-title mt-4">Our rooms</h2>
+                <h2 id="rooms-heading" className="section-title mt-4">Our apartments</h2>
               </div>
               <p className="max-w-md leading-7 text-[#173b2c]">
-                Two individual rooms, each shaped by the textures and quiet beauty of our historic home.
+                Three private apartments, each shaped by the textures and quiet beauty of our historic home.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-8 lg:grid-cols-2">
-              {rooms.map((room, index) => (
-                <article key={room.name} className="group overflow-hidden rounded-[2rem] bg-[#ffffff] ring-1 ring-[#173b2c]/15">
+            <div className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+              {apartments.map((apartment, index) => (
+                <article key={apartment.name} className="group overflow-hidden rounded-[2rem] bg-[#ffffff] ring-1 ring-[#173b2c]/15">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img
-                      src={room.image}
-                      alt={room.alt}
+                      src={apartment.image}
+                      alt={apartment.alt}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                     <span className="absolute left-5 top-5 rounded-full bg-[#ffffff]/95 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#173b2c]">
-                      Room {String(index + 1).padStart(2, "0")}
+                      Apartment {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="p-7 sm:p-9">
-                    <h3 className="font-serif text-3xl text-[#173b2c] sm:text-4xl">{room.name}</h3>
-                    <p className="mt-4 leading-7 text-[#173b2c]">{room.description}</p>
-                    <ul aria-label={`${room.name} details`} className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#173b2c] pt-6">
-                      {room.details.map((detail) => (
+                    <h3 className="font-serif text-3xl text-[#173b2c] sm:text-4xl">{apartment.name}</h3>
+                    <p className="mt-4 leading-7 text-[#173b2c]">{apartment.description}</p>
+                    <ul aria-label={`${apartment.name} details`} className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#173b2c] pt-6">
+                      {apartment.details.map((detail) => (
                         <li key={detail} className="flex items-center gap-2 text-sm font-semibold text-[#173b2c]">
                           <span className="h-1.5 w-1.5 rounded-full bg-[#173b2c]" aria-hidden="true" />
                           {detail}
@@ -259,7 +268,7 @@ function App() {
             <ul className="grid gap-px overflow-hidden rounded-3xl bg-[#173b2c] sm:grid-cols-2">
               {amenities.map(([title, description], index) => (
                 <li key={title} className="bg-[#ffffff] p-7 sm:p-9">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[#173b2c] text-sm font-bold text-[#173b2c]" aria-hidden="true">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[#173b2c] text-sm font-bold text-white" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-8 font-serif text-2xl text-[#173b2c]">{title}</h3>
@@ -342,7 +351,7 @@ function App() {
           </div>
           <div>
             <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-              <a href="#rooms" className="hover:text-[#ffffff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]">Rooms</a>
+              <a href="#rooms" className="hover:text-[#ffffff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]">Apartments</a>
               <a href="#stay" className="hover:text-[#ffffff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]">Your stay</a>
               <a href="#location" className="hover:text-[#ffffff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]">Location</a>
               <a href="#contact" className="hover:text-[#ffffff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffffff]">Contact</a>
