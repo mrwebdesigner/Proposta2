@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Offers a welcoming, accessible website showcasing a historic Orvieto B&B with clear info, photos, location, and easy contact for guests.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
