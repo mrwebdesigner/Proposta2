@@ -5,29 +5,26 @@ import appartamentoLoggia from "@/imports/WhatsApp_Image_2026-10-10_at_20.30.17.
 
 const appartamenti = [
   {
-    nome: "La Torre",
+    nome: "Appartamento 1",
     sottotitolo: "Intimo e luminoso",
     descrizione:
-      "Un rifugio raccolto sopra i tetti di Orvieto, con dettagli in pietra, angolo cottura e una luce morbida durante tutto il giorno.",
-    dettagli: ["2 ospiti", "Letto matrimoniale", "Angolo cottura"],
+      "Un rifugio raccolto ad Orvieto, con dettagli in pietra, angolo cottura e una luce morbida durante tutto il giorno.",
     immagine: appartamentoTorre,
     alt: "Camera luminosa dell’appartamento La Torre con tessuti chiari e arredi in legno",
   },
   {
-    nome: "Il Giardino",
+    nome: "Appartamento 2",
     sottotitolo: "Quieto e accogliente",
     descrizione:
-      "Al piano terra, con una camera spaziosa, un comodo salotto privato e un piacevole affaccio sul verde.",
-    dettagli: ["2 ospiti", "Letto king size", "Vista giardino"],
+      "Un rifugio raccolto ad Orvieto, con dettagli in pietra, angolo cottura e una luce morbida durante tutto il giorno.",
     immagine: appartamentoGiardino,
     alt: "Camera accogliente dell’appartamento Il Giardino con biancheria bianca",
   },
   {
-    nome: "La Loggia",
+    nome: "Appartamento 3",
     sottotitolo: "Spazioso e indipendente",
     descrizione:
-      "Il nostro appartamento più grande, pensato per soggiorni più lunghi e per chi desidera condividere il viaggio in famiglia.",
-    dettagli: ["Fino a 4 ospiti", "Zona giorno", "Cucina completa"],
+      "Un rifugio raccolto ad Orvieto, con dettagli in pietra, angolo cottura e una luce morbida durante tutto il giorno.",
     immagine: appartamentoLoggia,
     alt: "Camera ariosa dell’appartamento La Loggia accanto a una finestra luminosa",
   },
@@ -246,14 +243,6 @@ export default function App() {
                     </p>
                     <h3 className="mt-3 font-serif text-4xl">{appartamento.nome}</h3>
                     <p className="mt-5 leading-7 text-[#173b2c]/65">{appartamento.descrizione}</p>
-                    <ul aria-label={`Caratteristiche di ${appartamento.nome}`} className="mt-7 space-y-3 border-t border-[#173b2c]/15 pt-6">
-                      {appartamento.dettagli.map((dettaglio) => (
-                        <li key={dettaglio} className="flex items-center gap-3 text-sm font-semibold">
-                          <span className="h-1.5 w-1.5 bg-[#173b2c]" aria-hidden="true" />
-                          {dettaglio}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </article>
               ))}
@@ -276,7 +265,7 @@ export default function App() {
 
               <div className="grid gap-px bg-white/20 sm:grid-cols-2">
                 {[
-                  ["colazione" as const, "Colazione inclusa", "Prodotti locali, dolci freschi e caffè italiano ogni mattina."],
+                  ["colazione" as const, "Macchinetta del caffè", "Puoi prepararti la colazione come a casa tua."],
                   ["wifi" as const, "Wi-Fi gratuito", "Connessione veloce e affidabile in tutti gli appartamenti."],
                   ["clima" as const, "Climatizzazione", "Temperatura regolabile in autonomia in ogni ambiente."],
                   ["consigli" as const, "Consigli locali", "Indirizzi scelti per mangiare, visitare e vivere la città."],
