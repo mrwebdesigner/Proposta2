@@ -88,11 +88,12 @@ export default function App() {
             </span>
           </a>
 
-          <nav aria-label="Navigazione principale" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Navigazione principale" className="hidden items-center gap-6 lg:flex">
             {[
               ["La casa", "#casa"],
               ["Appartamenti", "#appartamenti"],
               ["Il soggiorno", "#soggiorno"],
+              ["Eventi e dintorni", "#eventi-dintorni"],
               ["Dove siamo", "#dove-siamo"],
             ].map(([testo, collegamento]) => (
               <a
@@ -135,6 +136,7 @@ export default function App() {
             ["La casa", "#casa"],
             ["Appartamenti", "#appartamenti"],
             ["Il soggiorno", "#soggiorno"],
+            ["Eventi e dintorni", "#eventi-dintorni"],
             ["Dove siamo", "#dove-siamo"],
             ["Verifica disponibilità", "#contatti"],
           ].map(([testo, collegamento]) => (
@@ -291,6 +293,77 @@ export default function App() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-white/45">Arrivi speciali</p>
                 <p className="mt-2 leading-7 text-white/70">Contattateci e troveremo insieme la soluzione migliore.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="eventi-dintorni"
+          aria-labelledby="titolo-eventi-dintorni"
+          className="border-b border-[#173b2c]/15 bg-[#f5f2ea] py-24 sm:py-32"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-20">
+              <div>
+                <p className="eyebrow">Da vivere e scoprire</p>
+                <h2
+                  id="titolo-eventi-dintorni"
+                  className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-7xl"
+                >
+                  Eventi e dintorni di Orvieto
+                </h2>
+              </div>
+              <p className="max-w-2xl text-lg leading-8 text-[#173b2c]/65">
+                Tra tradizioni, musica e paesaggi umbri, ogni stagione offre un motivo nuovo per fermarsi qualche giorno in più.
+              </p>
+            </div>
+
+            <div className="mt-14 grid overflow-hidden border border-[#173b2c]/20 bg-white lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="relative min-h-[440px] lg:min-h-full">
+                <img
+                  src="https://images.unsplash.com/photo-1531492471997-e4dd426216b6?auto=format&fit=crop&w=1600&q=86"
+                  alt="Vicoli e case in pietra di un borgo umbro"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#173b2c]/80 to-transparent px-7 pb-7 pt-20 text-white sm:px-10 sm:pb-10">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Il nostro consiglio</p>
+                  <p className="mt-3 max-w-md font-serif text-3xl leading-tight">
+                    Partite senza fretta: i luoghi più belli sono spesso dietro l’angolo.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid divide-y divide-[#173b2c]/15">
+                <article className="p-7 sm:p-10">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#173b2c]/50">In città</p>
+                  <h3 className="mt-3 font-serif text-3xl">Eventi da non perdere</h3>
+                  <ul className="mt-7 divide-y divide-[#173b2c]/15">
+                    {[
+                      ["Umbria Jazz Winter", "Musica dal vivo nei palazzi e nelle piazze del centro storico."],
+                      ["Corpus Domini", "La storica processione che attraversa le vie di Orvieto."],
+                      ["Orvieto in Fiore", "Installazioni floreali, cortei e atmosfere di primavera."],
+                    ].map(([titolo, testo]) => (
+                      <li key={titolo} className="grid gap-2 py-5 first:pt-0 last:pb-0 sm:grid-cols-[0.8fr_1.2fr] sm:gap-6">
+                        <span className="font-bold">{titolo}</span>
+                        <span className="text-sm leading-6 text-[#173b2c]/60">{testo}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="p-7 sm:p-10">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#173b2c]/50">Fuori porta</p>
+                  <h3 className="mt-3 font-serif text-3xl">Dintorni da esplorare</h3>
+                  <ul className="mt-7 grid gap-4 sm:grid-cols-3">
+                    {["Civita di Bagnoregio", "Lago di Bolsena", "Borghi della Tuscia"].map((luogo, indice) => (
+                      <li key={luogo} className="border-l border-[#173b2c]/25 pl-4">
+                        <span className="block text-xs font-bold text-[#173b2c]/40">0{indice + 1}</span>
+                        <span className="mt-2 block text-sm font-bold leading-5">{luogo}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
               </div>
             </div>
           </div>
