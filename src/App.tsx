@@ -322,8 +322,8 @@ export default function App() {
             <div className="mt-14 grid overflow-hidden border border-[#173b2c]/20 bg-white lg:grid-cols-[1.05fr_0.95fr]">
               <div className="relative min-h-[440px] lg:min-h-full">
                 <img
-                  src="https://images.unsplash.com/photo-1531492471997-e4dd426216b6?auto=format&fit=crop&w=1600&q=86"
-                  alt="Vicoli e case in pietra di un borgo umbro"
+                  src="https://images.unsplash.com/photo-1755772690472-9570c7862335?auto=format&fit=crop&w=1600&q=86"
+                  alt="Il Corso di Orvieto con la Torre del Moro sullo sfondo"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#173b2c]/80 to-transparent px-7 pb-7 pt-20 text-white sm:px-10 sm:pb-10">
