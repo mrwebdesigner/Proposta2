@@ -309,11 +309,6 @@ export default function App() {
             aria-label="In Vigna Veritas, torna all’inizio"
             className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
           >
-            {pagina === "home" && (
-              <span className="grid h-10 w-10 place-items-center border border-current/40 text-xs font-bold">
-                IV
-              </span>
-            )}
             <span>
               <span className="block text-lg font-bold leading-none tracking-[-0.04em] sm:text-xl">
                 In Vigna Veritas
