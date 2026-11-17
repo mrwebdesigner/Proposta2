@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 import appartamentoTorre from "@/imports/WhatsApp_Image_2026-10-10_at_20.28.12.jpeg"
+import appartamentoTorreDettaglio from "@/imports/WhatsApp_Image_2026-10-10_at_20.28.12__3_.jpeg"
+import appartamentoTorreZonaNotte from "@/imports/WhatsApp_Image_2026-10-10_at_20.28.12__4_.jpeg"
 import appartamentoGiardino from "@/imports/WhatsApp_Image_2026-10-10_at_20.29.44.jpeg"
 import appartamentoLoggia from "@/imports/WhatsApp_Image_2026-10-10_at_20.30.17.jpeg"
 
@@ -154,21 +156,18 @@ function PaginaAppartamento() {
               alt="Vista completa della camera luminosa dell’Appartamento 1"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <span className="absolute bottom-5 left-5 rounded-full bg-[#f2ecd9]/90 px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] backdrop-blur-md">
-              Camera principale
-            </span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
             <div className="gallery-image relative min-h-[300px] overflow-hidden rounded-[2rem]">
               <img
-                src={appartamentoTorre}
+                src={appartamentoTorreDettaglio}
                 alt="Dettaglio degli arredi e dei materiali dell’Appartamento 1"
                 className="absolute inset-0 h-full w-full scale-[1.45] object-cover object-left"
               />
             </div>
             <div className="gallery-image relative min-h-[300px] overflow-hidden rounded-[2rem]">
               <img
-                src={appartamentoTorre}
+                src={appartamentoTorreZonaNotte}
                 alt="Dettaglio della zona notte dell’Appartamento 1"
                 className="absolute inset-0 h-full w-full scale-[1.35] object-cover object-right"
               />
@@ -310,9 +309,11 @@ export default function App() {
             aria-label="In Vigna Veritas, torna all’inizio"
             className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
           >
-            <span className="grid h-10 w-10 place-items-center border border-current/40 text-xs font-bold">
-              IV
-            </span>
+            {pagina === "home" && (
+              <span className="grid h-10 w-10 place-items-center border border-current/40 text-xs font-bold">
+                IV
+              </span>
+            )}
             <span>
               <span className="block text-lg font-bold leading-none tracking-[-0.04em] sm:text-xl">
                 In Vigna Veritas
@@ -372,16 +373,6 @@ export default function App() {
                 {testo}
               </a>
             ))}
-            <a
-              href="#contatti"
-              className={`button-primary inline-flex items-center gap-3 px-6 py-3 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-3 ${
-                pagina === "home"
-                  ? "bg-[#d8c391] text-[#173b2c] focus-visible:ring-white"
-                  : "bg-[#173b2c] text-white focus-visible:ring-[#173b2c]"
-              }`}
-            >
-              Verifica disponibilità <Freccia />
-            </a>
           </nav>
 
           <button
@@ -423,7 +414,6 @@ export default function App() {
             ["Il soggiorno", "#soggiorno"],
             ["Eventi e dintorni", "#eventi-dintorni"],
             ["Dove siamo", "#dove-siamo"],
-            ["Verifica disponibilità", "#contatti"],
           ].map(([testo, collegamento]) => (
             <a
               key={collegamento}
