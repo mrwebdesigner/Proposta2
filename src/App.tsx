@@ -810,6 +810,65 @@ export default function App() {
             </div>
           </section>
 
+          <section
+            id="olio"
+            aria-labelledby="titolo-olio"
+            className="bg-[#f2ecd9] py-6 sm:py-10"
+          >
+            <div className="mx-auto grid max-w-[1600px] px-5 sm:px-8 lg:grid-cols-2 lg:px-12">
+              <div
+                data-reveal
+                className="relative min-h-[520px] overflow-hidden bg-[#173b2c] lg:min-h-[760px]"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1758524152359-26a749c92234?auto=format&fit=crop&w=1400&q=88"
+                  alt="Olio extravergine versato in una ciotola accanto al pane"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-[1400ms] hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#102a20]/55 to-transparent" />
+                <p className="absolute bottom-7 left-7 text-xs font-bold uppercase tracking-[0.22em] text-white sm:bottom-10 sm:left-10">
+                  Dalla terra alla tavola
+                </p>
+              </div>
+
+              <div
+                data-reveal
+                data-reveal-delay="1"
+                className="flex items-center bg-[#173b2c] p-8 text-white sm:p-12 lg:p-16 xl:p-24"
+              >
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d8c391]">
+                    In Vigna Veritas · Olio EVO
+                  </p>
+                  <h2
+                    id="titolo-olio"
+                    className="mt-7 text-5xl font-semibold leading-[0.92] tracking-[-0.06em] sm:text-7xl"
+                  >
+                    Il sapore della nostra terra.
+                  </h2>
+                  <p className="mt-8 max-w-xl text-lg leading-8 text-white/65">
+                    Un olio extravergine prodotto con cura, nato dagli ulivi
+                    umbri e dalla stessa attenzione autentica con cui accogliamo
+                    ogni ospite. Intenso, equilibrato e profondamente legato al
+                    territorio di Orvieto.
+                  </p>
+                  <div className="mt-10 grid grid-cols-3 border-y border-white/20 py-6 text-xs font-bold uppercase tracking-[0.14em] text-white/65">
+                    <span>Raccolto a mano</span>
+                    <span className="border-x border-white/20 px-5">
+                      100% italiano
+                    </span>
+                    <span className="pl-5">Olio EVO</span>
+                  </div>
+                  <span
+                    aria-disabled="true"
+                    className="mt-10 inline-flex cursor-default items-center gap-4 border border-[#d8c391] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#d8c391]"
+                  >
+                    E-commerce presto online
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
       )}
 
@@ -818,10 +877,7 @@ export default function App() {
         aria-labelledby="titolo-contatti"
         className="border-t border-[#173b2c]/15 bg-[#f2ecd9] py-24 sm:py-32"
       >
-        <div
-          data-reveal
-          className="mx-auto max-w-5xl px-5 text-center sm:px-8"
-        >
+        <div data-reveal className="mx-auto max-w-5xl px-5 text-center sm:px-8">
           <p className="eyebrow">Vi aspettiamo</p>
           <h2
             id="titolo-contatti"
