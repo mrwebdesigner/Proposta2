@@ -452,21 +452,6 @@ export default function App() {
                     <br />
                     la storia.
                   </h1>
-                  <div className="hero-copy mt-10 grid gap-8 border-t border-white/35 pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
-                    <p className="max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
-                      Tre appartamenti indipendenti in un palazzo antico, per
-                      scoprire Orvieto seguendo il proprio ritmo.
-                    </p>
-                    <a
-                      href="#appartamenti"
-                      className="group inline-flex items-center gap-5 text-sm font-bold uppercase tracking-[0.14em]"
-                    >
-                      Esplora gli spazi
-                      <span className="grid h-12 w-12 place-items-center border border-white/50 transition group-hover:bg-white group-hover:text-[#173b2c]">
-                        <Freccia />
-                      </span>
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
@@ -820,57 +805,6 @@ export default function App() {
                       </div>
                     </article>
                   ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section
-            id="dove-siamo"
-            aria-labelledby="titolo-luogo"
-            className="py-24 sm:py-32"
-          >
-            <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-              <div
-                data-reveal
-                className="grid overflow-hidden border border-[#173b2c]/20 bg-[#f7f3e8] lg:grid-cols-2"
-              >
-                <div className="relative min-h-[520px]">
-                  <img
-                    src="https://images.unsplash.com/photo-1690824183076-4cedd2986e20?auto=format&fit=crop&w=1400&q=88"
-                    alt="Orvieto arroccata sulla rupe e circondata dal paesaggio umbro"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                </div>
-                <div className="flex items-center p-8 sm:p-12 lg:p-16">
-                  <div>
-                    <p className="eyebrow">Dove siamo</p>
-                    <h2
-                      id="titolo-luogo"
-                      className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl"
-                    >
-                      Orvieto è appena fuori dalla porta.
-                    </h2>
-                    <p className="mt-7 text-lg leading-8 text-[#173b2c]/65">
-                      In Vigna Veritas si trova in una via tranquilla del centro
-                      storico. Il Duomo, i ristoranti e le botteghe artigiane
-                      sono tutti raggiungibili a piedi.
-                    </p>
-                    <address className="mt-8 border-l-2 border-[#173b2c] pl-5 not-italic">
-                      <p className="font-bold">Vicolo Lattanzi 10</p>
-                      <p className="mt-1 text-sm text-[#173b2c]/55">
-                        05018 Orvieto TR, Italia
-                      </p>
-                    </address>
-                    <a
-                      href="https://www.openstreetmap.org/search?query=Orvieto%2C%20Italy"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="button-primary mt-9 inline-flex items-center gap-4 rounded-full bg-[#173b2c] px-6 py-4 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-3"
-                    >
-                      Apri la mappa <Freccia />
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
