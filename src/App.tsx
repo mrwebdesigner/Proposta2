@@ -358,7 +358,7 @@ export default function App() {
             {[
               ["Il soggiorno", "#soggiorno"],
               ["Eventi e dintorni", "#eventi-dintorni"],
-              ["Dove siamo", "#dove-siamo"],
+              ["Contatti", "#contatti"],
             ].map(([testo, collegamento]) => (
               <a
                 key={collegamento}
