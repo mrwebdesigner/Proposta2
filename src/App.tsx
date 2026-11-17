@@ -810,44 +810,45 @@ export default function App() {
             </div>
           </section>
 
-          <section
-            id="contatti"
-            aria-labelledby="titolo-contatti"
-            className="border-t border-[#173b2c]/15 py-24 sm:py-32"
-          >
-            <div
-              data-reveal
-              className="mx-auto max-w-5xl px-5 text-center sm:px-8"
-            >
-              <p className="eyebrow">Vi aspettiamo</p>
-              <h2
-                id="titolo-contatti"
-                className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-7xl"
-              >
-                Pronti a scoprire Orvieto?
-              </h2>
-              <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-[#173b2c]/65">
-                Scriveteci indicando le date e l’appartamento che preferite. Vi
-                risponderemo personalmente con disponibilità e tariffa migliore.
-              </p>
-              <a
-                href="mailto:info@invignaveritas.it?subject=Richiesta%20disponibilità"
-                className="button-primary mt-10 inline-flex items-center gap-4 rounded-full bg-[#173b2c] px-8 py-5 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-4"
-              >
-                Verifica disponibilità <Freccia />
-              </a>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm font-semibold sm:flex-row sm:gap-8">
-                <a
-                  href="mailto:info@invignaveritas.it"
-                  className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
-                >
-                  info@invignaveritas.it
-                </a>
-              </div>
-            </div>
-          </section>
         </main>
       )}
+
+      <section
+        id="contatti"
+        aria-labelledby="titolo-contatti"
+        className="border-t border-[#173b2c]/15 bg-[#f2ecd9] py-24 sm:py-32"
+      >
+        <div
+          data-reveal
+          className="mx-auto max-w-5xl px-5 text-center sm:px-8"
+        >
+          <p className="eyebrow">Vi aspettiamo</p>
+          <h2
+            id="titolo-contatti"
+            className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-7xl"
+          >
+            Pronti a scoprire Orvieto?
+          </h2>
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-[#173b2c]/65">
+            Scriveteci indicando le date e l’appartamento che preferite. Vi
+            risponderemo personalmente con disponibilità e tariffa migliore.
+          </p>
+          <a
+            href="mailto:info@invignaveritas.it?subject=Richiesta%20disponibilità"
+            className="button-primary mt-10 inline-flex items-center gap-4 rounded-full bg-[#173b2c] px-8 py-5 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-4"
+          >
+            Verifica disponibilità <Freccia />
+          </a>
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 text-sm font-semibold sm:flex-row sm:gap-8">
+            <a
+              href="mailto:info@invignaveritas.it"
+              className="underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
+            >
+              info@invignaveritas.it
+            </a>
+          </div>
+        </div>
+      </section>
 
       <footer className="bg-[#173b2c] px-5 py-12 text-white sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:items-end lg:gap-16">
