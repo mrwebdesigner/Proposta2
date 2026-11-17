@@ -863,7 +863,7 @@ export default function App() {
                     aria-disabled="true"
                     className="mt-10 inline-flex cursor-default items-center gap-4 border border-[#d8c391] px-7 py-4 text-sm font-bold uppercase tracking-[0.12em] text-[#d8c391]"
                   >
-                    E-commerce presto online
+                    vedi di più
                   </span>
                 </div>
               </div>
