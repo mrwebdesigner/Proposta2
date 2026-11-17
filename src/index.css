@@ -95,8 +95,7 @@ a {
 }
 
 .apartment-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 24px 70px rgb(23 59 44 / 12%);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 25%);
 }
 
 .card-arrow {
@@ -107,9 +106,10 @@ a {
 }
 
 .apartment-card:hover .card-arrow {
-  background: #173b2c;
-  color: #ffffff;
-  transform: rotate(-12deg);
+  background: #d8c391;
+  border-color: #d8c391;
+  color: #173b2c;
+  transform: rotate(-8deg);
 }
 
 .service-card svg {

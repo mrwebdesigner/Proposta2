@@ -297,20 +297,20 @@ export default function App() {
         Vai al contenuto principale
       </a>
 
-      <div className="relative z-[60] flex items-center justify-center gap-4 bg-[#173b2c] px-5 py-2.5 text-center text-[10px] font-bold uppercase tracking-[0.24em] text-white">
-        <span className="hidden h-px w-8 bg-[#f7f3e8]/35 sm:block" />
-        Nel centro storico di Orvieto · Umbria, Italia
-        <span className="hidden h-px w-8 bg-[#f7f3e8]/35 sm:block" />
-      </div>
-
-      <header className="sticky top-0 z-50 border-b border-[#173b2c]/10 bg-[#f2ecd9]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <header
+        className={`left-0 right-0 top-0 z-50 transition-colors duration-500 ${
+          pagina === "home"
+            ? "absolute border-b border-white/20 bg-transparent text-white"
+            : "sticky border-b border-[#173b2c]/10 bg-[#f2ecd9]/90 text-[#173b2c] backdrop-blur-xl"
+        }`}
+      >
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-7">
           <a
             href="#inizio"
             aria-label="In Vigna Veritas, torna all’inizio"
-            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c]"
+            className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-current"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#aebca5] text-xs font-bold">
+            <span className="grid h-10 w-10 place-items-center border border-current/40 text-xs font-bold">
               IV
             </span>
             <span>
@@ -374,7 +374,11 @@ export default function App() {
             ))}
             <a
               href="#contatti"
-              className="button-primary inline-flex items-center gap-3 rounded-full bg-[#173b2c] px-6 py-3 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-3"
+              className={`button-primary inline-flex items-center gap-3 px-6 py-3 text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-3 ${
+                pagina === "home"
+                  ? "bg-[#d8c391] text-[#173b2c] focus-visible:ring-white"
+                  : "bg-[#173b2c] text-white focus-visible:ring-[#173b2c]"
+              }`}
             >
               Verifica disponibilità <Freccia />
             </a>
@@ -386,7 +390,7 @@ export default function App() {
             aria-expanded={menuAperto}
             aria-controls="menu-mobile"
             onClick={() => setMenuAperto((aperto) => !aperto)}
-            className="grid h-11 w-11 place-items-center border border-[#173b2c] lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#173b2c] focus-visible:ring-offset-2"
+            className="grid h-11 w-11 place-items-center border border-current lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2"
           >
             <span className="relative block h-4 w-5" aria-hidden="true">
               <span
@@ -410,7 +414,7 @@ export default function App() {
             menuAperto
               ? "visible translate-y-0 opacity-100"
               : "invisible -translate-y-3 opacity-0"
-          } absolute inset-x-0 top-full grid border-y border-[#173b2c]/15 bg-[#f2ecd9] px-5 py-4 shadow-xl transition duration-300 lg:hidden`}
+          } absolute inset-x-0 top-full grid border-y border-[#173b2c]/15 bg-[#f2ecd9] px-5 py-4 text-[#173b2c] shadow-xl transition duration-300 lg:hidden`}
         >
           {[
             ["La casa", "#casa"],
@@ -442,52 +446,42 @@ export default function App() {
             aria-labelledby="titolo-principale"
             className="relative bg-[#173b2c]"
           >
-            <div className="relative min-h-[740px] sm:min-h-[820px]">
+            <div className="relative min-h-[100svh]">
               <img
                 src="https://images.unsplash.com/photo-1711203290757-fc071f4e797e?auto=format&fit=crop&w=2000&q=88"
                 alt="Veduta panoramica del centro storico di Orvieto e del Duomo"
                 className="hero-image absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#102a20]/85 via-[#173b2c]/45 to-[#173b2c]/15" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102a20]/65 via-transparent to-transparent" />
-              <div className="relative mx-auto flex min-h-[740px] max-w-[1440px] items-center px-5 py-20 sm:min-h-[820px] sm:px-8 lg:px-10">
-                <div className="max-w-4xl text-white">
+              <div className="absolute inset-0 bg-[#102a20]/35" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102a20]/90 via-[#173b2c]/20 to-[#102a20]/20" />
+              <div className="relative mx-auto flex min-h-[100svh] max-w-[1600px] items-end px-5 pb-12 pt-40 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20">
+                <div className="w-full text-white">
                   <p className="hero-kicker text-xs font-bold uppercase tracking-[0.3em] text-white/70">
-                    Benvenuti a In Vigna Veritas
+                    Ospitalità nel centro storico · Orvieto
                   </p>
                   <h1
                     id="titolo-principale"
-                    className="hero-title mt-7 max-w-4xl text-[clamp(3.5rem,8vw,7.5rem)] font-semibold leading-[0.88] tracking-[-0.07em]"
+                    className="hero-title mt-7 max-w-6xl text-[clamp(4rem,10vw,10rem)] font-semibold leading-[0.82] tracking-[-0.085em]"
                   >
-                    Il lusso di sentirsi{" "}
-                    <span className="italic text-[#d8c391]">a casa</span>, a
-                    Orvieto.
+                    Abitare
+                    <br />
+                    la storia.
                   </h1>
-                  <p className="hero-copy mt-8 max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
-                    Tre appartamenti indipendenti, un palazzo antico e tutto il
-                    tempo per scoprire la città.
-                  </p>
-                  <div className="hero-copy mt-10 flex flex-wrap items-center gap-6">
+                  <div className="hero-copy mt-10 grid gap-8 border-t border-white/35 pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
+                    <p className="max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+                      Tre appartamenti indipendenti in un palazzo antico, per
+                      scoprire Orvieto seguendo il proprio ritmo.
+                    </p>
                     <a
                       href="#appartamenti"
-                      className="button-light inline-flex items-center gap-4 rounded-full bg-[#f7f3e8] px-7 py-4 text-sm font-bold text-[#173b2c] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#173b2c]"
+                      className="group inline-flex items-center gap-5 text-sm font-bold uppercase tracking-[0.14em]"
                     >
-                      Scopri gli appartamenti <Freccia />
-                    </a>
-                    <a
-                      href="#casa"
-                      className="text-sm font-semibold text-white underline decoration-white/40 underline-offset-8 hover:decoration-white"
-                    >
-                      La nostra storia
+                      Esplora gli spazi
+                      <span className="grid h-12 w-12 place-items-center border border-white/50 transition group-hover:bg-white group-hover:text-[#173b2c]">
+                        <Freccia />
+                      </span>
                     </a>
                   </div>
-                </div>
-                <div className="hero-badge absolute bottom-8 right-5 hidden h-36 w-36 place-items-center rounded-full border border-white/35 text-center text-[10px] font-bold uppercase leading-5 tracking-[0.2em] text-white backdrop-blur-sm sm:grid sm:right-8 lg:bottom-12 lg:right-10">
-                  <span>
-                    Vicolo Lattanzi 10
-                    <br />
-                    Orvieto
-                  </span>
                 </div>
               </div>
             </div>
@@ -496,20 +490,20 @@ export default function App() {
           <section
             id="casa"
             aria-labelledby="titolo-casa"
-            className="py-24 sm:py-32"
+            className="border-b border-[#173b2c]/20 py-28 sm:py-40"
           >
-            <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-24 lg:px-10">
+            <div className="mx-auto grid max-w-[1600px] gap-16 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-32 lg:px-12">
               <div data-reveal>
                 <p className="eyebrow">La nostra casa</p>
                 <h2
                   id="titolo-casa"
-                  className="mt-5 font-serif text-5xl leading-tight tracking-tight sm:text-6xl"
+                  className="mt-7 max-w-4xl text-5xl font-semibold leading-[0.96] tracking-[-0.055em] sm:text-7xl lg:text-8xl"
                 >
                   Ospitalità semplice, nel cuore della città.
                 </h2>
               </div>
-              <div data-reveal data-reveal-delay="1" className="lg:pt-12">
-                <p className="font-serif text-2xl leading-relaxed sm:text-3xl">
+              <div data-reveal data-reveal-delay="1" className="lg:pt-24">
+                <p className="text-2xl font-medium leading-relaxed sm:text-3xl">
                   In Vigna Veritas nasce dal desiderio di condividere il ritmo,
                   i sapori e la bellezza quotidiana di Orvieto.
                 </p>
@@ -546,55 +540,64 @@ export default function App() {
           <section
             id="appartamenti"
             aria-labelledby="titolo-appartamenti"
-            className="border-y border-[#173b2c]/15 py-24 sm:py-32"
+            className="bg-[#173b2c] py-28 text-white sm:py-40"
           >
-            <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-              <div data-reveal className="mx-auto max-w-7xl text-center">
-                <p className="eyebrow">Scegli il tuo spazio</p>
-                <h2
-                  id="titolo-appartamenti"
-                  className="mt-5 font-serif text-5xl tracking-tight sm:text-7xl"
-                >
-                  I nostri appartamenti
-                </h2>
-                <p className="mx-auto mt-6 max-w-xl leading-7 text-[#173b2c]/65">
+            <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+              <div
+                data-reveal
+                className="grid gap-8 lg:grid-cols-[1fr_0.65fr] lg:items-end"
+              >
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#d8c391]">
+                    Scegli il tuo spazio
+                  </p>
+                  <h2
+                    id="titolo-appartamenti"
+                    className="mt-5 text-5xl font-semibold tracking-[-0.06em] sm:text-8xl"
+                  >
+                    I nostri appartamenti
+                  </h2>
+                </div>
+                <p className="max-w-xl leading-7 text-white/60">
                   Tre ambienti diversi per dimensione e carattere, tutti pensati
                   per farvi sentire subito a casa.
                 </p>
               </div>
 
-              <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-16 grid gap-3 lg:grid-cols-2">
                 {appartamenti.map((appartamento, indice) => (
                   <a
                     key={appartamento.nome}
                     href={indice === 0 ? "#appartamento-1" : "#contatti"}
                     data-reveal
                     data-reveal-delay={indice}
-                    className="apartment-card group overflow-hidden rounded-[2px] border border-[#173b2c]/15 bg-[#f7f3e8]"
+                    className={`apartment-card group relative min-h-[580px] overflow-hidden bg-[#102a20] ${
+                      indice === 0 ? "lg:col-span-2 lg:min-h-[760px]" : ""
+                    }`}
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden">
+                    <div className="absolute inset-0 overflow-hidden">
                       <img
                         src={appartamento.immagine}
                         alt={appartamento.alt}
                         className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-[1.06]"
                       />
-                      <span className="absolute left-0 top-0 bg-[#173b2c] px-4 py-3 text-xs font-bold text-white">
+                      <span className="absolute left-6 top-6 z-20 border border-white/40 px-4 py-3 text-xs font-bold text-white">
                         0{indice + 1}
                       </span>
                     </div>
-                    <div className="p-7 sm:p-8">
-                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#173b2c]/50">
+                    <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#102a20] via-[#102a20]/65 to-transparent p-7 pt-36 text-white sm:p-10 sm:pt-44">
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/55">
                         {appartamento.sottotitolo}
                       </p>
                       <div className="mt-3 flex items-center justify-between gap-4">
                         <h3 className="font-serif text-4xl">
                           {appartamento.nome}
                         </h3>
-                        <span className="card-arrow grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#173b2c]/20">
+                        <span className="card-arrow grid h-12 w-12 shrink-0 place-items-center border border-white/40">
                           <Freccia />
                         </span>
                       </div>
-                      <p className="mt-5 leading-7 text-[#173b2c]/65">
+                      <p className="mt-5 max-w-xl leading-7 text-white/65">
                         {appartamento.descrizione}
                       </p>
                     </div>
